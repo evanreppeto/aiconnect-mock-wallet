@@ -1,0 +1,28 @@
+{
+  "name": "aiconnect-mock-wallet",
+  "version": "0.1.0",
+  "description": "A scripted stand-in for AI Wallet, for testing sites built with TensorPass AI Connect. Unofficial.",
+  "keywords": ["tensorpass", "ai-connect", "ai-wallet", "testing", "mock", "playwright"],
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/evanreppeto/aiconnect-mock-wallet.git" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./playwright": { "types": "./dist/playwright.d.ts", "default": "./dist/playwright.js" }
+  },
+  "files": ["dist", "LICENSE", "README.md"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.ts\" \"examples/*.test.ts\"",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "peerDependencies": { "@tensorpass/aiconnect": ">=0.1.26 <0.2" },
+  "devDependencies": {
+    "@tensorpass/aiconnect": "0.1.26",
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0"
+  }
+}
